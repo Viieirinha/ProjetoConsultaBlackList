@@ -1,0 +1,236 @@
+/* Variáveis de Cores (Fácil de alterar depois) */
+:root {
+    --bg-fundo: #0B1120;
+    --bg-card: #1A202C;
+    --bg-input: #111827;
+    --texto-principal: #FFFFFF;
+    --texto-secundario: #9CA3AF;
+    --cor-destaque: #F97316; /* O laranja do seu botão */
+    --cor-borda: #374151;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background-color: var(--bg-fundo); color: var(--texto-principal); display: flex; min-height: 100vh; }
+
+/* --- MENU LATERAL (NORMAL E RECOLHIDO) --- */
+.sidebar { 
+    width: 250px; 
+    background-color: var(--bg-card); 
+    padding: 20px; 
+    border-right: 1px solid var(--cor-borda); 
+    transition: width 0.3s ease; /* Deixa o movimento suave */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Quando o JS adicionar a classe 'collapsed', a barra encolhe */
+.sidebar.collapsed {
+    width: 80px;
+    padding: 20px 10px;
+}
+
+/* Cabeçalho do Menu (Logo + Botão) */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    height: auto; /* <-- O segredo está aqui: tiramos o limite de altura */
+    min-height: 40px;
+}
+
+/* Ajuste do cabeçalho quando recolhido */
+.sidebar.collapsed .sidebar-header {
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px; /* Dá um respiro entre a logo e o botão */
+    margin-bottom: 40px; /* Empurra os ícones do menu mais para baixo para não encavalar */
+}
+
+/* Estilo da Logo */
+.logo-img {
+    max-width: 170px; /* Controla a largura máxima. Se quiser menor, mude para 100px ou 80px */
+    height: auto; /* Limita a altura para alinhar perfeitamente com o botão ☰ */
+    object-fit: contain; /* Garante que a imagem não vai achatar nem esticar */
+    transition: all 0.3s ease;
+}
+
+/* Encolhe a logo ou esconde ela quando o menu fecha */
+.sidebar.collapsed .logo-img {
+    max-width: 70px; /* Se a sua logo não for boa quadrada, mude aqui para: opacity: 0; display: none; */
+}
+
+/* Botão Hambúrguer */
+.btn-toggle {
+    background: none;
+    border: none;
+    color: var(--texto-secundario);
+    font-size: 24px;
+    cursor: pointer;
+    transition: color 0.2s;
+    display: flex;
+}
+.btn-toggle:hover { color: var(--texto-principal); }
+
+/* Estilo dos Itens do Menu */
+.menu { display: flex; flex-direction: column; gap: 10px; }
+.menu-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    padding: 12px 15px; 
+    color: var(--texto-secundario); 
+    text-decoration: none; 
+    border-radius: 8px; 
+    transition: 0.2s; 
+    white-space: nowrap; /* Impede o texto de quebrar de linha */
+    overflow: hidden;
+}
+.menu-item:hover { background-color: var(--bg-fundo); color: var(--texto-principal); }
+.menu-item.active { background-color: #123456; color: var(--texto-principal); }
+
+/* Garante que o ícone não amasse ao encolher */
+.menu-item i { font-size: 22px; min-width: 22px; }
+
+/* Texto do Menu (Some quando encolhe) */
+.menu-text { transition: opacity 0.2s; opacity: 1; }
+.sidebar.collapsed .menu-text { opacity: 0; display: none; }
+.sidebar.collapsed .menu-item { justify-content: center; padding: 12px 0; }
+
+/* Área Central */
+.content { flex: 1; padding: 40px; }
+.header h1 { font-size: 28px; margin-bottom: 5px; }
+.header p { color: var(--texto-secundario); margin-bottom: 30px; }
+
+/* Barra de Pesquisa */
+.search-container { display: flex; gap: 10px; margin-bottom: 30px; align-items: stretch; }
+#inputBusca { flex: 1; padding: 15px; border-radius: 8px; background-color: var(--bg-input); border: 1px solid var(--cor-borda); color: var(--texto-principal); font-size: 16px; outline: none; transition: 0.2s; }
+#inputBusca:focus { border-color: var(--cor-destaque); box-shadow: 0 0 0 1px var(--cor-destaque); }
+.btn-icon { background-color: var(--bg-card); border: 1px solid var(--cor-borda); color: var(--texto-principal); padding: 0 20px; border-radius: 8px; cursor: pointer; font-size: 20px; transition: 0.2s; }
+.btn-primary { background-color: var(--cor-destaque); color: white; border: none; padding: 0 30px; border-radius: 8px; font-weight: bold; cursor: pointer; transition: 0.2s; font-size: 16px; }
+.btn-primary:hover { filter: brightness(1.1); }
+
+/* Grid de Resultados */
+.results-columns { display: flex; gap: 20px; align-items: flex-start; }
+.column-provider { flex: 1; min-width: 0; }
+/* --- CABEÇALHO DAS COLUNAS (TÍTULOS DOS PROVEDORES) --- */
+.column-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: var(--bg-card);
+    padding: 15px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--cor-borda);
+    border-top: 4px solid var(--cor-destaque); /* Linha laranja de destaque no topo */
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.column-header i {
+    font-size: 26px;
+    color: var(--cor-destaque); /* Ícone na cor de destaque do sistema */
+}
+
+.column-header h3 {
+    font-size: 18px;
+    color: var(--texto-principal);
+    font-weight: bold;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 1px; /* Dá um ar mais sofisticado ao texto */
+}
+.column-content { display: flex; flex-direction: column; gap: 15px; }
+.card { background-color: var(--bg-card); border: 1px solid var(--cor-borda); border-radius: 12px; padding: 20px; }
+.card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 15px; }
+.avatar { width: 40px; height: 40px; background-color: #E0F2FE; color: #0284C7; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; }
+.card-title { font-size: 18px; font-weight: bold; }
+.banco-tag { font-size: 12px; color: var(--texto-secundario); }
+.card-linha { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+.card-linha span:first-child { font-weight: 600; color: var(--texto-secundario); }
+.btn-card { width: 100%; background-color: var(--cor-destaque); color: white; border: none; padding: 10px; border-radius: 6px; font-weight: bold; margin-top: 15px; cursor: pointer; }
+.msg-vazia { text-align: center; padding: 40px; color: var(--texto-secundario); grid-column: 1 / -1; }
+
+/* --- MENU FLUTUANTE DE FILTROS --- */
+.search-container {
+    position: relative; /* Necessário para o menu flutuar colado nele */
+}
+
+.dropdown-filtros {
+    display: none; /* Fica escondido até o JavaScript mandar aparecer */
+    position: absolute;
+    top: 60px; /* Distância do topo */
+    right: 140px; /* Alinhado perto do botão de ícone */
+    background-color: var(--bg-card);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5); /* Sombra elegante */
+    z-index: 100; /* Garante que fique por cima de tudo na tela */
+    width: 220px;
+}
+
+.dropdown-filtros.show {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dropdown-titulo {
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--texto-secundario);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--texto-principal);
+    user-select: none;
+}
+
+.check-item input[type="checkbox"] {
+    accent-color: var(--cor-destaque); /* Deixa o "check" da cor laranja do sistema */
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* --- CONTAINER DO BOTÃO (CENTRALIZADO NO FINAL) --- */
+.export-container {
+    display: flex;
+    justify-content: center; /* Centraliza o botão na página */
+    width: 100%;
+    padding: 40px 0; /* Espaçamento para não colar nos cards */
+    margin-top: 20px;
+}
+
+/* O estilo do botão #btnExportar permanece o mesmo que definimos anteriormente */
+#btnExportar {
+    display: none; /* Só aparece após a busca via JS */
+    align-items: center;
+    gap: 12px;
+    background-color: var(--bg-card);
+    color: var(--texto-principal);
+    border: 1px solid var(--cor-borda);
+    border-top: 3px solid var(--cor-destaque); /* A linha laranja do seu design */
+    padding: 15px 35px;
+    border-radius: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s;
+}
+
+#btnExportar:hover {
+    transform: scale(1.05); /* Efeito leve ao passar o mouse */
+}
