@@ -234,3 +234,13 @@ body { background-color: var(--bg-fundo); color: var(--texto-principal); display
 #btnExportar:hover {
     transform: scale(1.05); /* Efeito leve ao passar o mouse */
 }
+
+/* --- ABA DASHBOARD (POWER BI) --- */
+#aba-dashboard iframe {
+    width: 100%;
+    height: calc(100vh - 180px); /* Faz o dashboard ocupar a tela inteira descontando o cabeçalho */
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    background-color: var(--bg-card);
+}

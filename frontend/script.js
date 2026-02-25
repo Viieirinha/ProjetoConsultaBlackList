@@ -1,20 +1,19 @@
-// Variáveis globais para guardar a última pesquisa na memória
 let ultimosDadosAge = [];
 let ultimosDadosLink = [];
 let ultimosDadosI10 = [];
 
-// --- CONTROLE DA BARRA LATERAL ---
+
 function toggleSidebar() {
     const sidebar = document.getElementById("sidebar");
     sidebar.classList.toggle("collapsed");
 }
 
-// 1. Controle de abrir/fechar o menu flutuante
+
 function toggleFiltros() {
     document.getElementById("menuFiltros").classList.toggle("show");
 }
 
-// Fecha o menu se o usuário clicar em qualquer outro lugar da tela
+
 window.onclick = function(event) {
     if (!event.target.closest('#btnFiltros') && !event.target.closest('#menuFiltros')) {
         const menu = document.getElementById("menuFiltros");
@@ -24,14 +23,14 @@ window.onclick = function(event) {
     }
 }
 
-// 2. Permite pesquisar apertando Enter
+
 function verificarEnter(event) {
     if (event.key === "Enter") {
         buscarCliente();
     }
 }
 
-// 3. Função Principal de Busca na API
+
 async function buscarCliente() {
     document.title = "Buscando...";
     const input = document.getElementById("inputBusca");
@@ -56,18 +55,18 @@ async function buscarCliente() {
         const json = await resposta.json();
 
         if (json.dados && json.dados.length > 0) {
-            // Salva na memória do navegador
+
             ultimosDadosAge = json.dados.filter(c => c.origem_banco === "Age Fibra");
             ultimosDadosLink = json.dados.filter(c => c.origem_banco === "Link Net");
             ultimosDadosI10 = json.dados.filter(c => c.origem_banco === "I10 Telecom");
         } else {
-            // Zera a memória se não achar nada
+
             ultimosDadosAge = [];
             ultimosDadosLink = [];
             ultimosDadosI10 = [];
         }
 
-        // Chama a função que desenha na tela
+
         atualizarCards();
 
         document.title = "Resultados para: " + termo;
@@ -87,7 +86,6 @@ async function buscarCliente() {
     }
 }
 
-// 4. Função que atualiza a tela baseada nos checkboxes
 function atualizarCards() {
     const colAge = document.getElementById("col-age");
     const colLink = document.getElementById("col-link");
@@ -105,7 +103,7 @@ function atualizarCards() {
     colI10.innerHTML = ultimosDadosI10.length > 0 ? ultimosDadosI10.map(criarCardHTML).join('') : msgVaziaHTML;
 }
 
-// 5. Função que monta cada Card HTML verificando os filtros
+
 function criarCardHTML(cliente) {
     const nome = cliente.nome_cliente || "Sem Nome";
     const inicial = nome.charAt(0).toUpperCase();
@@ -121,7 +119,7 @@ function criarCardHTML(cliente) {
         return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataSQL;
     };
 
-    // Pega o estado atual de cada caixinha de filtro do HTML
+
     const mostrarContrato = document.querySelector('input[value="contrato"]').checked;
     const mostrarDocumento = document.querySelector('input[value="documento"]').checked;
     const mostrarCadastro = document.querySelector('input[value="cadastro"]').checked;
@@ -131,7 +129,7 @@ function criarCardHTML(cliente) {
     const mostrarTipoCancel = document.querySelector('input[value="tipo_cancelamento"]').checked;
     const mostrarCidade = document.querySelector('input[value="cidade"]').checked;
 
-    // Constrói apenas as linhas que estão marcadas como "true"
+
     let linhasHTML = '';
     
     if (mostrarContrato) linhasHTML += `<div class="card-linha"><span>Contrato:</span> <span>${cliente.contrato_id || "-"}</span></div>`;
@@ -158,16 +156,12 @@ function criarCardHTML(cliente) {
 }
 
 function exportarParaExcel() {
-    // 1. Recupera o último ID salvo ou começa em 0 se for a primeira vez
     let contagemAtual = localStorage.getItem('contador_relatorios') || 0;
     
-    // 2. Incrementa o contador
     contagemAtual = parseInt(contagemAtual) + 1;
     
-    // 3. Salva o novo valor de volta no navegador para o próximo uso
     localStorage.setItem('contador_relatorios', contagemAtual);
 
-    // Unificamos todos os dados da memória em uma única lista
     const todosResultados = [...ultimosDadosAge, ...ultimosDadosLink, ...ultimosDadosI10];
 
     if (todosResultados.length === 0) return;
@@ -178,9 +172,45 @@ function exportarParaExcel() {
 
     const termoBusca = document.getElementById("inputBusca").value;
     
-    // 4. Aplica o ID de contagem no nome do arquivo (ex: relatorio_001_Matheus.xlsx)
-    const idFormatado = String(contagemAtual).padStart(3, '0'); // Deixa como 001, 002...
+    const idFormatado = String(contagemAtual).padStart(3, '0');
     XLSX.writeFile(livro, `relatorio_${idFormatado}.xlsx`);
     
     console.log(`Relatório #${idFormatado} gerado com sucesso.`);
+}
+
+function mudarAba(aba) {
+    const viewClientes = document.getElementById('aba-clientes');
+    const viewDashboard = document.getElementById('aba-dashboard');
+    
+    const menuClientes = document.getElementById('menu-clientes');
+    const menuDashboard = document.getElementById('menu-dashboard');
+
+    const titulo = document.getElementById('titulo-pagina');
+    const subtitulo = document.getElementById('subtitulo-pagina');
+
+    if (!viewClientes || !viewDashboard) {
+        console.error("Erro: As divs 'aba-clientes' ou 'aba-dashboard' não foram encontradas.");
+        return;
+    }
+
+    if (aba === 'clientes') {
+        viewClientes.style.display = 'block';
+        viewDashboard.style.display = 'none';
+        
+        if (menuClientes) menuClientes.classList.add('active');
+        if (menuDashboard) menuDashboard.classList.remove('active');
+
+        if (titulo) titulo.innerText = "Consulta de Elegibilidade";
+        if (subtitulo) subtitulo.innerText = "Plataforma centralizada para verificação de restrições e blacklist.";
+        
+    } else if (aba === 'dashboard') {
+        viewClientes.style.display = 'none';
+        viewDashboard.style.display = 'block';
+        
+        if (menuDashboard) menuDashboard.classList.add('active');
+        if (menuClientes) menuClientes.classList.remove('active');
+
+        if (titulo) titulo.innerText = "Painel Gerencial";
+        if (subtitulo) subtitulo.innerText = "Métricas e indicadores do Power BI em tempo real.";
+    }
 }

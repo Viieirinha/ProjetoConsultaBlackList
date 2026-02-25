@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Consulta - BlackList</title>
-    <link rel="icon" type="image/png" href="logo_empresa.png">
+    <link rel="icon" type="image/png" href="logo_empresa1.png">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.19.3/package/dist/xlsx.full.min.js"></script>
@@ -21,16 +21,16 @@
         </div>
 
         <nav class="menu">
-            <a href="#" class="menu-item active" title="Clientes">
+            <a href="index.html" class="menu-item active" title="Clientes">
                 <i class="ph ph-users"></i> <span class="menu-text">Clientes</span>
             </a>
-            <a href="#" class="menu-item" title="Dashboard">
+            <a href="dashboard.html" class="menu-item" title="Dashboard">
                 <i class="ph ph-squares-four"></i> <span class="menu-text">Dashboard</span>
             </a>
-            <a href="#" class="menu-item" title="Relatórios">
+            <a href="relatorios.html" class="menu-item" title="Relatórios">
                 <i class="ph ph-file-text"></i> <span class="menu-text">Relatórios</span>
             </a>
-            <a href="#" class="menu-item" title="Configurações">
+            <a href="configuracoes.html" class="menu-item" title="Configurações">
                 <i class="ph ph-sliders"></i> <span class="menu-text">Configurações</span>
             </a>
         </nav>
@@ -41,6 +41,12 @@
             <h1>Consultar Clientes</h1>
             <p>Ambiente de Verificação de Restrições</p>
         </header>
+
+        <div id="aba-clientes">
+            </div>
+
+        <div id="aba-dashboard" style="display: none;">
+            </div>
 
         <div class="search-container">
             <input type="text" id="inputBusca" placeholder="Digite o Nome ou CPF do cliente" onkeypress="verificarEnter(event)">
@@ -95,6 +101,15 @@
                 <i class="ph-duotone ph-file-xls"></i> 
                 <span>Exportar Relatório</span>
             </button>
+        </div>
+
+        <div id="aba-dashboard" style="display: none;">
+            <iframe 
+                title="Dashboard Norte Gestão" 
+                src="https://app.powerbi.com/view?r=eyJrIjoiM2NhMDZhMWUtMDVlOS00NjBjLTlmMjQtOWU3YzYwYjliODE2IiwidCI6IjM3NWU5MGVlLTVlYTYtNGIyZS1iYThiLWM2YTRlMzBhMmJmNSJ9" 
+                frameborder="0" 
+                allowFullScreen="true">
+            </iframe>
         </div>
     </main>
 

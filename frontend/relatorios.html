@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Consulta - Relatórios</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="logo_empresa1.png" alt="Logo Empresa" class="logo-img">
+            <button class="btn-toggle" onclick="toggleSidebar()" title="Recolher Menu">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+        <nav class="menu">
+            <a href="index.html" class="menu-item" title="Clientes">
+                <i class="ph ph-users"></i> <span class="menu-text">Clientes</span>
+            </a>
+            <a href="dashboard.html" class="menu-item" title="Dashboard">
+                <i class="ph ph-squares-four"></i> <span class="menu-text">Dashboard</span>
+            </a>
+            <a href="relatorios.html" class="menu-item active" title="Relatórios">
+                <i class="ph ph-file-text"></i> <span class="menu-text">Relatórios</span>
+            </a>
+            <a href="configuracoes.html" class="menu-item" title="Configurações">
+                <i class="ph ph-sliders"></i> <span class="menu-text">Configurações</span>
+            </a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <header class="header">
+            <h1>Relatórios</h1>
+            <p>Módulo de exportação avançada de dados.</p>
+        </header>
+
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 60vh; text-align: center;">
+            <i class="ph-duotone ph-barricade" style="font-size: 100px; color: var(--cor-destaque); margin-bottom: 20px;"></i>
+            
+            <h2 style="color: var(--texto-principal); font-size: 28px; margin-bottom: 10px;">Página em Construção</h2>
+            <p style="color: var(--texto-secundario); font-size: 16px; max-width: 400px;">
+                Estamos trabalhando duro nos bastidores para trazer novos recursos. Esta área estará disponível em breve!
+            </p>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
